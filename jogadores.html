@@ -8,6 +8,8 @@
 </head>
 <body class="pagina-jogadores-bg">
 
+
+
     <!-- MENU DO TOPO -->
     <header class="cabecalho-itens">
         <img class="cabecalho_imagem" src="Fifa.jpeg" alt="Logo da Página">
@@ -23,6 +25,37 @@
     </header>
 
     <h1 class="jogadores-titulo-principal">Craques em Destaque - Copa 2026</h1>
+
+<!--parte do java script-->
+
+<div class="parte da pesquisa"></div>
+<input type="text" id="pesquisa" onkeyup="filtrarJogadores()" placeholder="Procurar jogador...">
+</div>
+<script>
+function filtrarJogadores() {
+const termo = document.getElementById("pesquisa").value.toLowerCase();
+const jogadores = document.getElementsByClassName("estudante-div");
+
+for (let i = 0; i < jogadores.length; i++) {
+const nomeDoJogador = jogadores[i].innerText.toLowerCase();
+      
+ if (nomeDoJogador.includes(termo)) {
+jogadores[i].style.display = "";
+  } else {
+jogadores[i].style.display = "none";
+  }
+ }
+}
+
+const parametros = new URLSearchParams(window.location.search);
+const buscaDoInicio = parametros.get("busca");
+
+if (buscaDoInicio) {
+document.getElementById("pesquisa").value = buscaDoInicio;
+filtrarJogadores();
+}
+</script>
+
 
     <!-- ÁREA DOS JOGADORES EM COLUNAS LADO A LADO -->
     <main class="jogadores-grade-container">
