@@ -243,3 +243,36 @@ if (document.readyState === 'loading') {
 } else {
  inicializarJogo();
 }
+
+
+
+
+<!--parte do java script-->
+
+<div class="parte da pesquisa"></div>
+<input type="text" id="pesquisa" onkeyup="filtrarJogadores()" placeholder="Procurar jogador...">
+</div>
+<script>
+function filtrarJogadores() {
+const termo = document.getElementById("pesquisa").value.toLowerCase();
+const jogadores = document.getElementsByClassName("estudante-div");
+
+for (let i = 0; i < jogadores.length; i++) {
+const nomeDoJogador = jogadores[i].innerText.toLowerCase();
+      
+ if (nomeDoJogador.includes(termo)) {
+jogadores[i].style.display = "";
+  } else {
+jogadores[i].style.display = "none";
+  }
+ }
+}
+
+const parametros = new URLSearchParams(window.location.search);
+const buscaDoInicio = parametros.get("busca");
+
+if (buscaDoInicio) {
+document.getElementById("pesquisa").value = buscaDoInicio;
+filtrarJogadores();
+}
+</script>

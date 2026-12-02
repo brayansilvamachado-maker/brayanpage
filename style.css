@@ -593,3 +593,8 @@ canvas#c {
   text-shadow: 4px 4px 0 #b8322a;
 }
 
+/*parte da java script*/
+.area-busca {
+text-align: center;
+margin: 25px 0;
+}
